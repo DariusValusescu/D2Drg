@@ -1,0 +1,497 @@
+[gd_scene load_steps=5 format=3 uid="uid://kvkc3ebspdqd"]
+
+[ext_resource type="Script" uid="uid://c80io3hris2d8" path="res://control.gd" id="1_0fbet"]
+
+[sub_resource type="SystemFont" id="SystemFont_0fbet"]
+
+[sub_resource type="Theme" id="Theme_62e2m"]
+default_font = SubResource("SystemFont_0fbet")
+
+[sub_resource type="GDScript" id="GDScript_0fbet"]
+script/source = "extends Node
+
+
+var data = {
+	\"zilelucratoare\" : 0,
+	\"ziletrecute\" : 0,
+	\"targetBB\" : 0,
+	\"targetmobil\" : 0,
+	\"finalizateBB\" : 0,
+	\"finalizatemobil\" : 0,
+}
+
+const SAVE_PATH := \"user://save_data.json\"
+func save_data():
+	var file = FileAccess.open(SAVE_PATH,FileAccess.WRITE)
+	file.store_string(JSON.stringify(data))
+	file.colse()
+	print(\"Data saved:\",data)
+	
+func load_data():
+	if not FileAccess.file_exists(SAVE_PATH):
+		print(\"No save file found, using defoults\")
+		return
+	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var content = file.get_as_text()
+	file.close()
+	
+	var parset =JSON.parse_string(content)
+	if typeof(parset) == TYPE_DICTIONARY:
+		data = parset
+		print(\"Data loaded:\",data)
+	else:
+		print(\"error loading data, file may be corrupted\")
+
+func _ready() -> void:
+	load_data()
+	
+"
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_0fbet")
+
+[node name="Lable" type="Label" parent="."]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 63.0
+offset_right = 271.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 30
+text = "Zile lucratoare"
+
+[node name="Txt_Zile_Lucratoare" type="Label" parent="Lable"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 119.0
+theme = SubResource("Theme_62e2m")
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="Buton_zile_lucratoare_minus_10" type="Button" parent="Lable/Txt_Zile_Lucratoare"]
+layout_mode = 0
+offset_left = -91.0
+offset_top = 112.0
+offset_right = -21.0
+offset_bottom = 182.0
+text = "-10"
+
+[node name="Buton_zile_lucratoare_plus_10" type="Button" parent="Lable/Txt_Zile_Lucratoare"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 113.0
+offset_right = 134.0
+offset_bottom = 183.0
+text = "+10"
+
+[node name="Buton_zile_lucrtoare_minus" type="Button" parent="Lable"]
+layout_mode = 0
+offset_left = -52.0
+offset_top = 58.0
+offset_right = 18.0
+offset_bottom = 128.0
+text = "-1"
+
+[node name="Buton_zile_lucratoare_plus" type="Button" parent="Lable"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 53.0
+offset_right = 250.0
+offset_bottom = 123.0
+text = "+1"
+
+[node name="Label_Zile-Ramase" type="Label" parent="."]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 10.0
+offset_right = 404.0
+offset_bottom = 59.0
+text = "Zile ramase
+"
+
+[node name="Txt-Zile-Ramase" type="Label" parent="Label_Zile-Ramase"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 30.0
+offset_right = 77.0
+offset_bottom = 72.0
+theme_override_font_sizes/font_size = 30
+text = "Y"
+
+[node name="Label_Zile_Trecute" type="Label" parent="."]
+layout_mode = 0
+offset_left = 491.0
+offset_top = 68.0
+offset_right = 655.0
+offset_bottom = 155.0
+theme_override_font_sizes/font_size = 30
+text = "Zile trecute
+"
+
+[node name="Txt_Zile_Trecute" type="Label" parent="Label_Zile_Trecute"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 60.0
+offset_right = 128.0
+offset_bottom = 129.0
+theme_override_font_sizes/font_size = 50
+text = "x"
+
+[node name="Buton_zile_trecute_plus" type="Button" parent="Label_Zile_Trecute"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 62.0
+offset_right = 218.0
+offset_bottom = 132.0
+text = "+1"
+
+[node name="Buton_zile_trecute_minus" type="Button" parent="Label_Zile_Trecute"]
+layout_mode = 0
+offset_left = -65.0
+offset_top = 59.0
+offset_right = 5.0
+offset_bottom = 129.0
+text = "-1"
+
+[node name="Buton_zile_trecute_minus_10" type="Button" parent="Label_Zile_Trecute"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.082
+offset_left = -81.0
+offset_top = 108.0
+offset_right = -11.0
+offset_bottom = 173.982
+disabled = true
+text = "-10"
+
+[node name="Buton_zile_trecute_plus_10" type="Button" parent="Label_Zile_Trecute"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 0.082
+offset_left = 100.0
+offset_top = 105.0
+offset_right = 170.0
+offset_bottom = 170.982
+disabled = true
+text = "+10
+"
+
+[node name="label_target_BB" type="Label" parent="."]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 333.0
+offset_right = 228.0
+offset_bottom = 465.0
+theme_override_font_sizes/font_size = 30
+text = "TARGET BB
+
+"
+
+[node name="txt_target_BB" type="Label" parent="label_target_BB"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 46.0
+offset_right = 133.0
+offset_bottom = 115.0
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="Buton_target_BB_minus" type="Button" parent="label_target_BB"]
+layout_mode = 0
+offset_left = -66.0
+offset_top = 48.0
+offset_right = 4.0
+offset_bottom = 118.0
+text = "-1"
+
+[node name="Buton_target_BB_plus" type="Button" parent="label_target_BB"]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 48.0
+offset_right = 227.0
+offset_bottom = 118.0
+text = "+1"
+
+[node name="Buton_target_BB_minus_10" type="Button" parent="label_target_BB"]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 135.0
+offset_right = 42.0
+offset_bottom = 205.0
+text = "-10"
+
+[node name="Buton_target_BB_plus_10" type="Button" parent="label_target_BB"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 137.0
+offset_right = 198.0
+offset_bottom = 207.0
+text = "+10"
+
+[node name="label_target_mobil" type="Label" parent="."]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 334.0
+offset_right = 680.0
+offset_bottom = 421.0
+theme_override_font_sizes/font_size = 30
+text = "TARGET mobil
+"
+
+[node name="txt_target_Mobil" type="Label" parent="label_target_mobil"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 59.0
+offset_right = 147.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="Buton_target_mobil_minus" type="Button" parent="label_target_mobil"]
+layout_mode = 0
+offset_left = -46.0
+offset_top = 64.0
+offset_right = 24.0
+offset_bottom = 134.0
+text = "-1"
+
+[node name="Buton_target_mobil_plus" type="Button" parent="label_target_mobil"]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 74.0
+offset_right = 233.0
+offset_bottom = 144.0
+text = "+1"
+
+[node name="Buton_target_mobil_minus_10" type="Button" parent="label_target_mobil"]
+layout_mode = 0
+offset_left = -45.0
+offset_top = 158.0
+offset_right = 25.0
+offset_bottom = 228.0
+text = "-10"
+
+[node name="Buton_target_mobil_plus_10" type="Button" parent="label_target_mobil"]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 163.0
+offset_right = 233.0
+offset_bottom = 233.0
+text = "+10"
+
+[node name="lable_finalizate_BB" type="Label" parent="."]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 609.0
+offset_right = 234.0
+offset_bottom = 651.0
+theme_override_font_sizes/font_size = 30
+text = "Finalizate BB"
+
+[node name="txt_finalizate_BB" type="Label" parent="lable_finalizate_BB"]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 63.0
+offset_right = 152.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="buton_finalizate_BB_plus" type="Button" parent="lable_finalizate_BB"]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 66.0
+offset_right = 267.0
+offset_bottom = 136.0
+text = "+1"
+
+[node name="buton_finalizate_BB_minus" type="Button" parent="lable_finalizate_BB"]
+layout_mode = 0
+offset_left = -33.0
+offset_top = 65.0
+offset_right = 37.0
+offset_bottom = 135.0
+text = "-1"
+
+[node name="lable_finalizate_mobil" type="Label" parent="."]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 614.0
+offset_right = 689.0
+offset_bottom = 656.0
+theme_override_font_sizes/font_size = 30
+text = "Finalizate Mobil"
+
+[node name="txt_finalizate_mobil" type="Label" parent="lable_finalizate_mobil"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 52.0
+offset_right = 134.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 50
+text = "Y"
+
+[node name="buton_finalizate_mobil_minus" type="Button" parent="lable_finalizate_mobil"]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 57.0
+offset_right = 6.0
+offset_bottom = 127.0
+text = "-1"
+
+[node name="buton_finalizate_mobil_plus" type="Button" parent="lable_finalizate_mobil"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 62.0
+offset_right = 243.0
+offset_bottom = 132.0
+text = "+1"
+
+[node name="lable_rimt_BB" type="Label" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 883.0
+offset_right = 146.0
+offset_bottom = 934.0
+theme_override_font_sizes/font_size = 30
+text = "Ritm BB :"
+
+[node name="txt_ritm_BB" type="Label" parent="lable_rimt_BB"]
+layout_mode = 0
+offset_left = 151.0
+offset_top = -14.0
+offset_right = 220.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 50
+text = "Y"
+
+[node name="lable_gap_BB" type="Label" parent="."]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 792.0
+offset_right = 146.0
+offset_bottom = 834.0
+theme_override_font_sizes/font_size = 30
+text = "Gap BB :"
+
+[node name="txt_gap_BB" type="Label" parent="lable_gap_BB"]
+layout_mode = 0
+offset_left = 139.0
+offset_top = -12.0
+offset_right = 217.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 50
+text = "Y"
+
+[node name="lable_ritm_mobil" type="Label" parent="."]
+layout_mode = 0
+offset_left = 393.0
+offset_top = 885.0
+offset_right = 567.0
+offset_bottom = 937.0
+theme_override_font_sizes/font_size = 30
+text = "Ritm mobil :"
+
+[node name="txt_ritm_mobil" type="Label" parent="lable_ritm_mobil"]
+layout_mode = 0
+offset_left = 192.0
+offset_top = -12.0
+offset_right = 259.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="lable_gap_mobil" type="Label" parent="."]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 788.0
+offset_right = 571.0
+offset_bottom = 830.0
+theme_override_font_sizes/font_size = 30
+text = "Gap mobil :"
+
+[node name="txt_gap_mobil" type="Label" parent="lable_gap_mobil"]
+layout_mode = 0
+offset_left = 179.0
+offset_top = -12.0
+offset_right = 252.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 50
+text = "X"
+
+[node name="buton_calc" type="Button" parent="."]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 1002.0
+offset_right = 470.78433
+offset_bottom = 1078.0
+text = "Calcul"
+
+[node name="autoload" type="Node" parent="."]
+script = SubResource("GDScript_0fbet")
+
+[node name="reset_button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 1127.0
+offset_right = 710.63416
+offset_bottom = 1190.0
+text = "Reset de luna
+"
+
+[node name="Label_formule" type="Label" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 1116.0
+offset_right = 413.0
+offset_bottom = 1139.0
+text = "GAP = target / zile lucratoare * zile trecute - finalizte
+RITM = target - finalizte / zile ramase"
+
+[node name="sutica_ester_egg" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 288.0
+offset_top = 601.0
+offset_right = 423.0
+offset_bottom = 624.0
+text = "SA VINA SUTICA!!!"
+
+[node name="Licenta" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 647.0
+offset_top = 7.0
+offset_right = 687.0
+offset_bottom = 30.0
+text = "DRS"
+
+[connection signal="pressed" from="Lable/Txt_Zile_Lucratoare/Buton_zile_lucratoare_minus_10" to="." method="_on_buton_zile_lucratoare_minus_10_pressed"]
+[connection signal="pressed" from="Lable/Txt_Zile_Lucratoare/Buton_zile_lucratoare_plus_10" to="." method="_on_buton_zile_lucratoare_plus_10_pressed"]
+[connection signal="pressed" from="Lable/Buton_zile_lucrtoare_minus" to="." method="_on_buton_zile_lucrtoare_minus_pressed"]
+[connection signal="pressed" from="Lable/Buton_zile_lucratoare_plus" to="." method="_on_buton_zile_lucratoare_plus_pressed"]
+[connection signal="pressed" from="Label_Zile_Trecute/Buton_zile_trecute_plus" to="." method="_on_buton_zile_trecute_plus_pressed"]
+[connection signal="pressed" from="Label_Zile_Trecute/Buton_zile_trecute_minus" to="." method="_on_buton_zile_trecute_minus_pressed"]
+[connection signal="pressed" from="Label_Zile_Trecute/Buton_zile_trecute_minus_10" to="." method="_on_buton_zile_trecute_minus_10_pressed"]
+[connection signal="pressed" from="Label_Zile_Trecute/Buton_zile_trecute_plus_10" to="." method="_on_buton_zile_trecute_plus_10_pressed"]
+[connection signal="pressed" from="label_target_BB/Buton_target_BB_minus" to="." method="_on_buton_target_bb_minus_pressed"]
+[connection signal="pressed" from="label_target_BB/Buton_target_BB_plus" to="." method="_on_buton_target_bb_plus_pressed"]
+[connection signal="pressed" from="label_target_BB/Buton_target_BB_minus_10" to="." method="_on_buton_target_bb_minus_10_pressed"]
+[connection signal="pressed" from="label_target_BB/Buton_target_BB_plus_10" to="." method="_on_buton_target_bb_plus_10_pressed"]
+[connection signal="pressed" from="label_target_mobil/Buton_target_mobil_minus" to="." method="_on_buton_target_mobil_minus_pressed"]
+[connection signal="pressed" from="label_target_mobil/Buton_target_mobil_plus" to="." method="_on_buton_target_mobil_plus_pressed"]
+[connection signal="pressed" from="label_target_mobil/Buton_target_mobil_minus_10" to="." method="_on_buton_target_mobil_minus_10_pressed"]
+[connection signal="pressed" from="label_target_mobil/Buton_target_mobil_plus_10" to="." method="_on_buton_target_mobil_plus_10_pressed"]
+[connection signal="pressed" from="lable_finalizate_BB/buton_finalizate_BB_plus" to="." method="_on_buton_finalizate_bb_plus_pressed"]
+[connection signal="button_up" from="lable_finalizate_BB/buton_finalizate_BB_minus" to="." method="_on_buton_finalizate_bb_minus_button_up"]
+[connection signal="pressed" from="lable_finalizate_mobil/buton_finalizate_mobil_minus" to="." method="_on_buton_finalizate_mobil_minus_pressed"]
+[connection signal="pressed" from="lable_finalizate_mobil/buton_finalizate_mobil_plus" to="." method="_on_buton_finalizate_mobil_plus_pressed"]
+[connection signal="pressed" from="buton_calc" to="." method="_on_buton_calc_pressed"]
+[connection signal="pressed" from="reset_button" to="." method="_on_reset_button_pressed"]
