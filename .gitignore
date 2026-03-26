@@ -2,3 +2,7 @@
 .import/
 .export/
 .godot/
+android/build/
+*.aar
+*.apk
+*.zip
